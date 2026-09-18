@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charSet="utf-8" />
+  <title>JavaScript REPL</title>
+
+  <!-- https://babeljs.io/docs/babel-standalone -->
+  <script src="https://unpkg.com/@babel/standalone@8.0.5/babel.min.js"></script>
+
+  <!-- https://cdnjs.com/libraries/codemirror/5.65.21 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.21/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.21/theme/eclipse.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.21/theme/base16-dark.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.21/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.21/mode/javascript/javascript.min.js"></script>
+
+  <link rel="stylesheet" href="./css/console.css" />
+  <link rel="stylesheet" href="./css/index.css" />
+  <script src="./js/console.es5.js"></script>
+  <script src="./js/index.js"></script>
+  <script src="./js/index-babel.js"></script>
+</head>
+<body>
+  <div id="dark-theme-toggle-container">
+    <img id="dark-theme-toggle" src="./img/dark-theme-toggle.svg" />
+  </div>
+  <div id="console-container">
+    <div id="console"></div>
+  </div>
+</body>
+</html>
