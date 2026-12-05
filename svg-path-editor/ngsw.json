@@ -1,0 +1,95 @@
+{
+  "configVersion": 1,
+  "timestamp": 1796394630982,
+  "index": "/svg-path-editor/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/svg-path-editor/favicon.ico",
+        "/svg-path-editor/index.html",
+        "/svg-path-editor/main-L2PW4AY2.js",
+        "/svg-path-editor/manifest.webmanifest",
+        "/svg-path-editor/styles-BKEKAM7J.css"
+      ],
+      "patterns": []
+    },
+    {
+      "name": "assets",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "cacheQueryOptions": {
+        "ignoreVary": true
+      },
+      "urls": [
+        "/svg-path-editor/assets/delete.svg",
+        "/svg-path-editor/assets/github.svg",
+        "/svg-path-editor/assets/icons/icon-128x128.png",
+        "/svg-path-editor/assets/icons/icon-144x144.png",
+        "/svg-path-editor/assets/icons/icon-152x152-cropped.png",
+        "/svg-path-editor/assets/icons/icon-152x152.png",
+        "/svg-path-editor/assets/icons/icon-192x192.png",
+        "/svg-path-editor/assets/icons/icon-384x384.png",
+        "/svg-path-editor/assets/icons/icon-512x512.png",
+        "/svg-path-editor/assets/icons/icon-72x72.png",
+        "/svg-path-editor/assets/icons/icon-96x96.png",
+        "/svg-path-editor/assets/logo.svg",
+        "/svg-path-editor/assets/more.svg",
+        "/svg-path-editor/assets/sponsor.svg",
+        "/svg-path-editor/assets/zoom_fit.svg",
+        "/svg-path-editor/assets/zoom_in.svg",
+        "/svg-path-editor/assets/zoom_out.svg"
+      ],
+      "patterns": []
+    }
+  ],
+  "dataGroups": [],
+  "hashTable": {
+    "/svg-path-editor/assets/delete.svg": "c9d8618ebbfb075f6449d7ccd318be36803a2a98",
+    "/svg-path-editor/assets/github.svg": "f49c2d4abc2753aff2edbd161758f852472e22ed",
+    "/svg-path-editor/assets/icons/icon-128x128.png": "990bf9066e18e84df38496afcb581dd032d5dd79",
+    "/svg-path-editor/assets/icons/icon-144x144.png": "1418f7e28c137f14f1e3f52405587500dc2e314e",
+    "/svg-path-editor/assets/icons/icon-152x152-cropped.png": "4252eb7bfb2e454264eef04afedbe46f22abd619",
+    "/svg-path-editor/assets/icons/icon-152x152.png": "149f61864f3e263deedab9a54ae68737417b1b3c",
+    "/svg-path-editor/assets/icons/icon-192x192.png": "a4357613a87087d60ddb19e3f1117cd7116fab7a",
+    "/svg-path-editor/assets/icons/icon-384x384.png": "d98880dd39e8f550e4c12b3c6c6d347a4c79adfe",
+    "/svg-path-editor/assets/icons/icon-512x512.png": "7492b47ba3ea2a411037ca9f65474c1e557b9dbb",
+    "/svg-path-editor/assets/icons/icon-72x72.png": "025fc86cdee053766cb0ba832ec7611d9d2f9e24",
+    "/svg-path-editor/assets/icons/icon-96x96.png": "94a0268ac4b4667655798a2ae84a4ce1197a9775",
+    "/svg-path-editor/assets/logo.svg": "991d4d0400f85453cf8f7cbad937be0201bf0f65",
+    "/svg-path-editor/assets/more.svg": "b10d6de2d92740c806af17c0ff9c520d3e4bf35f",
+    "/svg-path-editor/assets/sponsor.svg": "7ef4b2531be1d24978c158588ea28851b3cfe579",
+    "/svg-path-editor/assets/zoom_fit.svg": "3bfa12d79ff4a9c32465c0501ef85d3783ea96c3",
+    "/svg-path-editor/assets/zoom_in.svg": "bf3ac558a23c8e5de36d2526618eac96e867af4a",
+    "/svg-path-editor/assets/zoom_out.svg": "2e7c0be5fb00f1468a89685dc13139a63d34588d",
+    "/svg-path-editor/favicon.ico": "5e89bcef8dcf5abfb8442b0a182fbe76dfbf61a9",
+    "/svg-path-editor/index.html": "fd8f96c82b2d21e19a5c0dc97b610e92795728d0",
+    "/svg-path-editor/main-L2PW4AY2.js": "455bcf421a12627a51148686542d6e33736b7d4b",
+    "/svg-path-editor/manifest.webmanifest": "80b98f13afc36553e06626b0f03032fcaac82c58",
+    "/svg-path-editor/styles-BKEKAM7J.css": "f2711df85af82aa5e4f9b2e0ce56b5cb2d1fb473"
+  },
+  "navigationUrls": [
+    {
+      "positive": true,
+      "regex": "^\\/.*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*\\.[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*$"
+    },
+    {
+      "positive": false,
+      "regex": "^\\/(?:.+\\/)?[^/]*__[^/]*\\/.*$"
+    }
+  ],
+  "navigationRequestStrategy": "performance"
+}
