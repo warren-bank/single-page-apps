@@ -206,6 +206,8 @@
     <script>
 
     function diffRender(diff, node) {
+        if (loadUrl(diff, node)) return;
+
         // Common rendering engine STM states
         const LineState = {
             CONTEXT  : 0, // unmodified context block, should copy to both sides
@@ -911,6 +913,22 @@
         }
     }
 
+    function loadUrl(diff, node) {
+        const regex = {
+            url: new RegExp('^https?://[^\\s]+$', 'i'),
+            github_commit: new RegExp('^https://github\\.com/[^/]+/[^/]+/commit/[0-9a-f]+$', 'i')
+        };
+
+        if (!regex.url.test(diff)) return false;
+        if (regex.github_commit.test(diff)) diff += '.patch';
+
+        fetch('https://proxy.corsfix.com/?' + diff)
+            .then(response => response.text())
+            .then(text => diffRender(text, node));
+
+        return true;
+    }
+
     </script>
 </head>
 
@@ -919,7 +937,7 @@
     <form id = "form_diff">
         <div class = "toolbar">
             <div id="input_section">
-                Paste your diff snippet below then
+                Paste your diff snippet or URL below then
                 <button
                     type = "button"
                     onclick = "diffRender(document.getElementById('diffText').value, document.getElementById('diffResult'))">
@@ -931,7 +949,7 @@
                     onchange = "loadDiff(document.getElementById('diffResult'))"/>
 
                 <div style = "padding-top: 0.3em">
-                    <textarea rows = "8" id = "diffText"></textarea>
+                    <textarea rows = "8" id = "diffText" placeholder = "https://github.com/warren-bank/single-page-apps/commit/4dabe2bff3e4e17b477a4b5e614d85d0ac933279"></textarea>
                 </div>
             </div>
             <div id="reload_section" style="display:none; padding: 10px; background-color: #f0f0f0; border-bottom: 1px solid #ccc;">
