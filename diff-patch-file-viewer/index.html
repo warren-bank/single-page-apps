@@ -924,6 +924,12 @@
 
         const try_fetch = async function(url) {
             try {
+                await do_fetch(url);
+                return;
+            }
+            catch(e) {}
+
+            try {
                 await do_fetch('https://proxy.corsfix.com/?' + url);
                 return;
             }
