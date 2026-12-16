@@ -932,7 +932,7 @@
     </script>
 </head>
 
-<body onload = "form_diff.reset()">
+<body>
     <h2>Side-by-Side Patch Viewer v0.8.1</h2>
     <form id = "form_diff">
         <div class = "toolbar">
@@ -1023,6 +1023,17 @@
         downloadLink.click();
         document.body.removeChild(downloadLink);
     }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        form_diff.reset();
+
+        const url = new URLSearchParams(window.location.search).get('url');
+        if (url) {
+            document.getElementById('diffText').value = url;
+            diffRender(url, document.getElementById('diffResult'));
+            enableLoadingNewPatch(0);
+        }
+    });
 
     // https://typeofnan.dev/how-to-bind-event-listeners-on-dynamically-created-elements-in-javascript/
     // Use event bubbling to alert dynamically added elements,
