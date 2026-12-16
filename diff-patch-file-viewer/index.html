@@ -922,10 +922,29 @@
         if (!regex.url.test(diff)) return false;
         if (regex.github_commit.test(diff)) diff += '.patch';
 
-        fetch('https://proxy.corsfix.com/?' + diff)
-            .then(response => response.text())
-            .then(text => diffRender(text, node));
+        const try_fetch = async function(url) {
+            try {
+                await do_fetch('https://proxy.corsfix.com/?' + url);
+                return;
+            }
+            catch(e) {}
 
+            try {
+                await do_fetch('https://corsproxy.io/?key=webdemo1&url=' + encodeURIComponent(url));
+                return;
+            }
+            catch(e) {}
+        }
+
+        const do_fetch = async function(url) {
+            const response = await fetch(url);
+            const text = await response.text();
+            if (!text) throw '';
+
+            diffRender(text, node);
+        }
+
+        try_fetch(diff);
         return true;
     }
 
