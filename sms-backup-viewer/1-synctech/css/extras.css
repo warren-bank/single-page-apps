@@ -1,0 +1,12 @@
+h1.entry-title > a {
+  text-decoration: none;
+  color: inherit;
+}
+h1.entry-title > a:hover {
+  text-decoration: underline;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: .5rem;
+}

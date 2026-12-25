@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMS Backup viewer</title>
+
+  <link rel="stylesheet" type="text/css" href="css/StyleSheet.css"/>
+  <link rel="stylesheet" type="text/css" href="css/style.css"/>
+  <link rel="stylesheet" type="text/css" href="css/extras.css"/>
+
+  <script src="js/moment-with-locales.min.js"></script> 
+  <script src="js/download.js"></script>
+  <script src="js/BackupViewer.js"></script>
+  <script src="js/jquery-3.5.1.min.js"></script>
+  <script src="js/ZipBuilder.js"></script>
+
+  <script src="js/stubs.js"></script>
+  <script src="js/init.js"></script>
+</head>
+<body class="wp-singular page-template-default page page-id-711 page-child parent-pageid-134 wp-embed-responsive wp-theme-onepress wp-child-theme-onepress-child-theme cookies-set cookies-accepted edd-js-none">
+
+<div id="page" class="hfeed site">
+
+  <div class="page-header" >
+    <div class="container">
+      <h1 class="entry-title"><a target="_blank" href="https://www.synctech.com.au/sms-backup-restore/view-backup/">SMS Backup viewer</a></h1>
+    </div>
+  </div>
+
+<div id="content" class="site-content">
+<div id="content-inside" class="container no-sidebar">
+<div id="primary" class="content-area">
+<main id="main" class="site-main" role="main">
+<article id="post-711" class="post-711 page type-page status-publish hentry">
+<div class="entry-content">
+    
+<div id="backupViewerAvailable" style="position: relative;"><form class="viewer-selection-box"><img decoding="async" class="viewer-file-type-image" src="img/xml.png" />
+<div style="text-align: center;"><label id="viewerFileLabel"> <strong>Select a backup file (.xml) or drag it here to view</strong> <br />All the processing is done on the browser and the file is never uploaded to any servers. </label> <br /><input id="files" class="viewer-input-file" title="Select a file" accept="text/xml,application/xml,.xml" name="files[]" type="file" /> <label for="files">Select</label> <br /><br />
+<div class="viewer-settings">
+<div class="viewer-settings-row"><input id="viewerLoadMediaCheckBox" title="Load Media" checked="checked" type="checkbox" /> <label id="viewerLoadMediaLabel" for="viewerLoadMediaCheckBox">Load images and other media</label> <input id="viewerCacheMessagesCheckBox" title="Caching messages improves browsing speed but uses more memory. Uncheck for very large backups." checked="checked" type="checkbox" /> <label id="viewerDisableCachingLabel" title="Caching messages improves browsing speed but uses more memory. Uncheck for very large backups." for="viewerCacheMessagesCheckBox">Cache messages</label></div>
+<div id="viewerLargeFileNoteRow" style="display: none;">
+<div id="viewerLargeFileNote" class="viewer-warning-note"> </div>
+</div>
+<div class="viewer-settings-row"><label for="viewerSortOrder">Sort order:</label><select id="viewerSortOrder">
+<option value="Asc">Oldest first</option>
+<option value="Desc">Newest first</option>
+</select><label for="viewerDateFormat">Date format:</label><select id="viewerDateFormat">
+<option value="">Default</option>
+<option value="DD/MM/YYYY">DD/MM/YYYY</option>
+<option value="MM/DD/YYYY">MM/DD/YYYY</option>
+<option value="MMM DD YYYY">MMM DD YYYY</option>
+<option value="DD MMM YYYY">DD MMM YYYY</option>
+<option value="YYYY-MM-DD">YYYY-MM-DD</option>
+</select></div>
+<div class="viewer-settings-row"><input id="viewerAllDateRadio" checked="checked" name="viewerDateFilter" type="radio" /> <label for="viewerAllDateRadio">All dates</label> <input id="viewerDateRangeRadio" name="viewerDateFilter" type="radio" /> <label for="viewerDateRangeRadio">Date range</label> <label for="viewerDateStartInput">From:</label> <input id="viewerDateStartInput" disabled="disabled" type="date" /> <label for="viewerDateEndInput">To:</label> <input id="viewerDateEndInput" disabled="disabled" type="date" /></div>
+</div>
+<!-- The Table/Chat toggle lives in the conversation header (see buildViewToggle),
+                     next to Print/Select. The WordPress page is light-only for now, so it ships no
+                     Theme selector; initializeViewerTheme() pins it to light when that is absent. -->
+<div class="viewer-action-row"><label id="reloadLabel" class="backupViewer-text-label disabled">Apply</label> <label id="install-button" class="backupViewer-text-label backupViewer-text-label-secondary" style="display: none;" title="Adds the viewer to your device as an app, so it opens in its own window and keeps working offline. Your backup file is still read on your device and is never uploaded.">Install viewer app</label></div>
+</div>
+</form>
+<div id="backupViewerProgressBarContainerDiv" style="visibility: hidden; padding-top: 5px;">Processing <span id="backupViewerProgressCount"></span>... <a id="backupViewerCancelButton" style="display: none;" href="#">Cancel</a>
+<div id="backupViewerProgressBarDiv">
+<div id="backupViewerProgressBar"> </div>
+</div>
+</div>
+<div id="backupViewerDownloadOptionsOverlay" class="backupViewerModalOverlay">
+<div id="backupViewerDownloadOptions" class="backupViewerModal"><b>How would you like to download the media?</b><br /><br /><b>Separate files</b> saves each attachment into a new subfolder — your browser will first ask you to select a folder and then to allow this site to save files there.<br /><br /><b>Single ZIP file</b> downloads everything as one zip file.
+<div class="backupViewerModalButtons"><button type="button">Save as separate files</button> <button type="button">Single ZIP file</button></div>
+<div class="backupViewerModalCancel"><a href="#">Cancel</a></div>
+</div>
+</div>
+<div id="backupViewerDownloadStatusOverlay" class="backupViewerModalOverlay">
+<div id="backupViewerDownloadStatus" class="backupViewerModal"><span id="backupViewerDownloadStatusText"></span>
+<div class="backupViewerModalButtons"><button type="button">OK</button></div>
+</div>
+</div>
+<br />
+<div id="backupViewerConversations"> </div>
+<div id="backupViewerShowConversationsButton"><img decoding="async" src="img/arrow-right.png" width="21" /></div>
+<div id="backupViewerRecordsList"> </div>
+</div>
+<div id="backupViewerNotAvailable">Unfortunately this browser does not support viewing the backup files.</div>
+<form id="viewer-error-contact-form" action="#" method="post" target="_blank"><input id="viewer_logs" name="viewer_logs" type="hidden" /></form>
+
+</div>
+</article>
+</main>
+</div>
+</div>
+</div>
+</div>
+
+</body>
+</html>

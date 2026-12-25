@@ -1,0 +1,899 @@
+/*
+  Design tokens. All names are "--bv-" prefixed and only ever read by this stylesheet, so
+  declaring them on :root cannot disturb the WordPress host page's own custom properties.
+
+  Theming: the viewer follows the OS by default. A "data-bv-theme" attribute on <html>
+  (set by setViewerTheme) pins it to "light" or "dark". Colours are only ever applied to the
+  viewer's own containers -- never to <body> -- so a dark viewer never bleeds into the
+  surrounding WordPress page.
+*/
+:root {
+    --bv-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --bv-font-size: 14px;
+
+    --bv-bg: #ffffff;
+    --bv-surface: #ffffff;
+    --bv-surface-alt: #f6f7f9;
+    --bv-surface-hover: #eef1f4;
+    --bv-text: #1f2328;
+    --bv-text-muted: #6b7280;
+    --bv-border: #d8dce1;
+    --bv-accent: #1a73e8;
+    --bv-accent-hover: #1557b0;
+    --bv-on-accent: #ffffff;
+
+    --bv-bubble-in-bg: #f1f3f5;
+    --bv-bubble-in-text: #1f2328;
+    --bv-bubble-out-bg: #1a73e8;
+    --bv-bubble-out-text: #ffffff;
+
+    --bv-warning-bg: #fff3cd;
+    --bv-warning-border: #ffc107;
+    --bv-warning-text: #856404;
+    --bv-danger: #c00000;
+    --bv-error: orangered;
+    --bv-progress-track: #e3e6ea;
+    --bv-progress-fill: #1a73e8;
+
+    /* The arrow PNGs are black line art; invert them so they stay visible on a dark surface. */
+    --bv-icon-filter: none;
+
+    /* Drives the native scrollbars, resize handles and form controls inside the viewer. */
+    --bv-color-scheme: light;
+    --bv-scrollbar-thumb: #c2c8ce;
+    --bv-scrollbar-thumb-hover: #a8b0b8;
+    --bv-scrollbar-track: #f1f3f5;
+
+    --bv-radius: 8px;
+    --bv-radius-lg: 12px;
+    --bv-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.1);
+    --bv-shadow-modal: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Dark palette: applied when the OS asks for it and the user has not pinned "light". */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-bv-theme="light"]) {
+        --bv-bg: #16191d;
+        --bv-surface: #1c2024;
+        --bv-surface-alt: #23282e;
+        --bv-surface-hover: #2b3138;
+        --bv-text: #e6e8ea;
+        --bv-text-muted: #9aa3ad;
+        --bv-border: #333a41;
+        --bv-accent: #7cb0f5;
+        --bv-accent-hover: #a5c8f8;
+        --bv-on-accent: #0d1117;
+
+        --bv-bubble-in-bg: #2a3037;
+        --bv-bubble-in-text: #e6e8ea;
+        --bv-bubble-out-bg: #2f6fd0;
+        --bv-bubble-out-text: #ffffff;
+
+        --bv-warning-bg: #3a3320;
+        --bv-warning-border: #8a6d1b;
+        --bv-warning-text: #f0d488;
+        --bv-danger: #ff6b6b;
+        --bv-error: #ff8a5c;
+        --bv-progress-track: #333a41;
+        --bv-progress-fill: #4f8ff0;
+        --bv-icon-filter: invert(1);
+        --bv-color-scheme: dark;
+        --bv-scrollbar-thumb: #4a525b;
+        --bv-scrollbar-thumb-hover: #5c656f;
+        --bv-scrollbar-track: #23282e;
+    }
+}
+
+/* Same palette, pinned explicitly via the Theme selector. */
+:root[data-bv-theme="dark"] {
+    --bv-bg: #16191d;
+    --bv-surface: #1c2024;
+    --bv-surface-alt: #23282e;
+    --bv-surface-hover: #2b3138;
+    --bv-text: #e6e8ea;
+    --bv-text-muted: #9aa3ad;
+    --bv-border: #333a41;
+    --bv-accent: #7cb0f5;
+    --bv-accent-hover: #a5c8f8;
+    --bv-on-accent: #0d1117;
+
+    --bv-bubble-in-bg: #2a3037;
+    --bv-bubble-in-text: #e6e8ea;
+    --bv-bubble-out-bg: #2f6fd0;
+    --bv-bubble-out-text: #ffffff;
+
+    --bv-warning-bg: #3a3320;
+    --bv-warning-border: #8a6d1b;
+    --bv-warning-text: #f0d488;
+    --bv-danger: #ff6b6b;
+    --bv-error: #ff8a5c;
+    --bv-progress-track: #333a41;
+    --bv-progress-fill: #4f8ff0;
+    --bv-icon-filter: invert(1);
+    --bv-color-scheme: dark;
+    --bv-scrollbar-thumb: #4a525b;
+    --bv-scrollbar-thumb-hover: #5c656f;
+    --bv-scrollbar-track: #23282e;
+}
+
+body {
+    font-family: arial, sans-serif;
+    font-size: 13px;
+    color: #333;
+}
+
+/*
+  index.html and pwa.html are the viewer's own standalone pages, so there the viewer owns the
+  whole canvas and must paint it -- otherwise the browser's white default shows through the
+  body margin as a border around a dark viewer. The WordPress host page has no such class, so
+  its <body> keeps the theme's own colours.
+*/
+body.backupViewerStandalone {
+    margin: 0;
+    padding: 8px;
+    background-color: var(--bv-bg);
+}
+
+/* Typography and surface colours stay inside the viewer's own containers. */
+#backupViewerAvailable, #backupViewerNotAvailable {
+    font-family: var(--bv-font);
+    font-size: var(--bv-font-size);
+    line-height: 1.5;
+    color: var(--bv-text);
+    background-color: var(--bv-bg);
+    /* Inherited: gives the viewer's scrollbars, resize handles, selects and date pickers their
+       dark rendering without declaring color-scheme on :root (which would hit the host page). */
+    color-scheme: var(--bv-color-scheme);
+}
+
+/*
+  Scrollbars for the two resizable panels. scrollbar-color is the standard property; the
+  ::-webkit- rules are the fallback for engines that don't support it yet (Chrome ignores them
+  once scrollbar-color is set, so the two never both apply).
+*/
+#backupViewerConversations,
+#backupViewerRecordsList {
+    scrollbar-width: thin;
+    scrollbar-color: var(--bv-scrollbar-thumb) var(--bv-scrollbar-track);
+}
+
+#backupViewerConversations::-webkit-scrollbar,
+#backupViewerRecordsList::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+#backupViewerConversations::-webkit-scrollbar-track,
+#backupViewerRecordsList::-webkit-scrollbar-track {
+    background-color: var(--bv-scrollbar-track);
+}
+
+#backupViewerConversations::-webkit-scrollbar-thumb,
+#backupViewerRecordsList::-webkit-scrollbar-thumb {
+    background-color: var(--bv-scrollbar-thumb);
+    border: 2px solid var(--bv-scrollbar-track);
+    border-radius: 999px;
+}
+
+#backupViewerConversations::-webkit-scrollbar-thumb:hover,
+#backupViewerRecordsList::-webkit-scrollbar-thumb:hover {
+    background-color: var(--bv-scrollbar-thumb-hover);
+}
+
+#backupViewerConversations::-webkit-scrollbar-corner,
+#backupViewerRecordsList::-webkit-scrollbar-corner {
+    background-color: var(--bv-scrollbar-track);
+}
+
+/* Plain rows, no container box: the backup-file options that only take effect on Apply. */
+.viewer-settings {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    margin-top: 4px;
+}
+
+.viewer-settings-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 8px;
+    padding: 5px 0;
+}
+
+.viewer-settings-row select,
+.viewer-settings-row input[type="date"] {
+    padding: 4px 6px;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--bv-text);
+    background-color: var(--bv-surface);
+    border: 1px solid var(--bv-border);
+    border-radius: var(--bv-radius);
+}
+
+.viewer-settings-row input[type="checkbox"],
+.viewer-settings-row input[type="radio"] {
+    margin: 0 2px 0 0;
+}
+
+/* Labels sit immediately after their checkbox/radio, so keep the pair together. */
+.viewer-settings-row input[type="checkbox"] + label,
+.viewer-settings-row input[type="radio"] + label {
+    margin-right: 10px;
+}
+
+.backupViewerTable {
+    font-size: 1em;
+    border-collapse: collapse;
+    border-width: 0;
+    empty-cells: show;
+    width: 100%;
+}
+
+.backupViewerTableHeader {
+    /* Rendered as a <td> by the table layout and as a <div> by the chat layout: border-box
+       keeps "width: 100%" from overflowing its panel by the padding + border in the div case. */
+    box-sizing: border-box;
+    border: 1px solid var(--bv-border);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    background-color: var(--bv-surface-alt);
+    font-weight: 600;
+    width: 100%;
+}
+
+.backupViewerTable td, .backupViewerTable th {
+    border: 1px solid var(--bv-border);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+    background-color: inherit;
+}
+
+.backupViewerTable th {
+    border: 1px solid var(--bv-border);
+    background-color: var(--bv-surface-alt);
+}
+
+.backupViewerTable a, .backupViewerTableHeader a {
+    font-size: 1.15em;
+    color: var(--bv-accent);
+    text-decoration: none;
+    font-weight: normal;
+}
+
+.backupViewerTable a:hover, .backupViewerTableHeader a:hover {
+    color: var(--bv-accent-hover);
+    text-decoration: underline;
+}
+
+.viewer-selection-box {
+    background-color: var(--bv-surface);
+    border: 2px dashed var(--bv-border);
+    border-radius: var(--bv-radius-lg);
+    padding: 18px 14px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.viewer-selection-box .box__dragndrop {
+    display: inline;
+}
+
+.viewer-selection-box.is-dragover {
+    background-color: var(--bv-surface-alt);
+    border-color: var(--bv-accent);
+}
+
+.viewer-file-type-image {
+    display: block;
+    margin-left: auto;
+    margin-right: auto
+}
+
+/* hide the actual file selection control */
+.viewer-input-file {
+    width: 0.1px;
+    height: 0.1px;
+    opacity: 0;
+    overflow: hidden;
+    position: absolute;
+    z-index: -1;
+}
+
+/* Label for the input file */
+.viewer-input-file + label, .backupViewer-text-label {
+    font-size: 1em;
+    display: inline-block;
+    cursor: pointer;
+    color: var(--bv-on-accent);
+    background-color: var(--bv-accent);
+    border: 1px solid transparent;
+    border-radius: var(--bv-radius);
+    padding: 7px 16px;
+    font-weight: 500;
+    transition: background-color 0.15s ease;
+}
+
+.viewer-input-file:hover + label, .backupViewer-text-label:hover {
+    background-color: var(--bv-accent-hover);
+}
+
+.viewer-input-file:focus + label {
+    outline: 2px solid var(--bv-accent);
+    outline-offset: 2px;
+}
+
+.backupViewer-text-label.disabled {
+    color: var(--bv-text-muted);
+    background-color: var(--bv-surface-alt);
+    border-color: var(--bv-border);
+    cursor: default;
+}
+
+.backupViewer-text-label.disabled:hover {
+    background-color: var(--bv-surface-alt);
+}
+
+/* A "Backup file" setting changed since the last load: draw the eye to Apply. */
+.backupViewer-text-label.bv-needs-apply {
+    outline: 2px solid var(--bv-accent);
+    outline-offset: 2px;
+}
+
+/* Secondary action (Install viewer app): present but visually subordinate to Apply. */
+.backupViewer-text-label-secondary {
+    color: var(--bv-accent);
+    background-color: transparent;
+    border-color: var(--bv-border);
+}
+
+.backupViewer-text-label-secondary:hover {
+    background-color: var(--bv-surface-alt);
+    border-color: var(--bv-accent);
+}
+
+/*
+  Apply stays centred like the rest of the settings panel, with the optional Install button
+  at the end of the same row. The empty 1fr track mirrors the Install column, so Apply is
+  centred whether or not the Install button is showing.
+*/
+.viewer-action-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* Theme control (PWA only): right-aligned in the action row, in the same third-column slot
+   the website uses for the Install button. Apply stays centred in the middle track. */
+.viewer-theme-inline {
+    grid-column: 3;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9em;
+    color: var(--bv-text-muted);
+}
+
+.viewer-theme-inline select {
+    font-family: inherit;
+    font-size: 1em;
+    color: var(--bv-text);
+    background-color: var(--bv-surface);
+    border: 1px solid var(--bv-border);
+    border-radius: var(--bv-radius);
+    padding: 4px 8px;
+}
+
+.viewer-action-row .backupViewer-text-label {
+    grid-column: 2;
+}
+
+.viewer-action-row .backupViewer-text-label-secondary {
+    grid-column: 3;
+    justify-self: end;
+}
+
+#viewerFileLabel.error {
+    color: var(--bv-error);
+}
+
+#backupViewerProgressBarDiv {
+    width: 50%;
+    background-color: var(--bv-progress-track);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+#backupViewerProgressBar {
+    width: 1%;
+    height: 8px;
+    background-color: var(--bv-progress-fill);
+    border-radius: 999px;
+    transition: width 0.2s ease;
+}
+
+#backupViewerCancelButton {
+    margin-left: 10px;
+    color: var(--bv-danger);
+}
+
+.backupViewerModalOverlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* Sit above sticky theme headers / page-builder layers in the WordPress host page. */
+    z-index: 2147483000;
+    align-items: center;
+    justify-content: center;
+}
+
+.backupViewerModal {
+    /* Set typography explicitly so the modal doesn't inherit surprising host-theme styles. */
+    box-sizing: border-box;
+    background-color: var(--bv-surface);
+    color: var(--bv-text);
+    font-family: var(--bv-font);
+    font-size: var(--bv-font-size);
+    line-height: 1.5;
+    text-align: left;
+    border: 1px solid var(--bv-border);
+    border-radius: var(--bv-radius-lg);
+    box-shadow: var(--bv-shadow-modal);
+    padding: 22px 24px;
+    max-width: min(420px, 90vw);
+}
+
+.backupViewerModalButtons {
+    margin-top: 18px;
+    text-align: center;
+}
+
+.backupViewerModalCancel {
+    margin-top: 12px;
+    text-align: center;
+}
+
+.backupViewerModalCancel a {
+    color: var(--bv-text-muted);
+    text-decoration: none;
+}
+
+.backupViewerModalButtons button {
+    /* Reset host-theme button styling to a predictable, readable default. */
+    margin: 0 0 0 10px;
+    padding: 8px 16px;
+    width: auto;
+    font-family: inherit;
+    font-size: var(--bv-font-size);
+    line-height: normal;
+    text-transform: none;
+    color: var(--bv-text);
+    background-color: var(--bv-surface-alt);
+    border: 1px solid var(--bv-border);
+    border-radius: var(--bv-radius);
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.backupViewerModalButtons button:hover {
+    background-color: var(--bv-surface-hover);
+}
+
+#backupViewerConversations {
+    float: left;
+    margin-right: 5px;
+    /* Hidden until setPanelHtml() puts a conversation list in it. The panel is a
+       placeholder that exists from page load, so an empty one would otherwise draw its
+       frame -- and reserve its 50vh -- before a file has even been selected. It can't be
+       a :empty rule: the WordPress host page ships a &nbsp; inside the div. */
+    display: none;
+    max-width: 35%;
+    height: 50vh;
+    overflow-y: auto;
+    resize: both;
+    /* The contact rows carry only bottom separators, so the panel needs its own frame
+       (the old table-cell borders used to supply it). */
+    border: 1px solid var(--bv-border);
+    border-radius: var(--bv-radius-lg);
+}
+
+#backupViewerShowConversationsButton {
+    float: left;
+    margin-right: 5px;
+    display: none;
+    cursor: pointer;
+}
+
+#hideConversationsArrow {
+    float: right;
+    overflow-y: auto;
+    display: inline;
+    cursor: pointer;
+}
+
+#hideConversationsArrow img,
+#backupViewerShowConversationsButton img {
+    filter: var(--bv-icon-filter);
+}
+
+#backupViewerRecordsList {
+    /* Same, and this panel also carries the file-read error messages. */
+    display: none;
+    overflow: auto;
+    height: 50vh;
+    overflow-y: auto;
+    min-width: 50%;
+    resize: both;
+}
+
+/* Revealed by setPanelHtml() once the panel actually holds something. */
+#backupViewerConversations.bv-panel-filled,
+#backupViewerRecordsList.bv-panel-filled {
+    display: block;
+}
+
+.backupViewerTH {
+    font-size: var(--bv-font-size);
+    font-weight: 600;
+    text-transform: unset;
+    letter-spacing: unset;
+}
+
+/*
+  Conversation list. The generated markup stays a table (filterContacts hides <tr>s), but it
+  reads as a list: one bordered row per conversation, the name as the primary line and the
+  count/date range as muted supporting text.
+*/
+#backupViewerContacts th {
+    /* Keeps the filter box reachable while scrolling a long conversation list. */
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    border-width: 0 0 1px 0;
+    padding: 10px 12px;
+}
+
+#backupViewerContacts td {
+    border-width: 0 0 1px 0;
+    padding: 9px 12px;
+    color: var(--bv-text-muted);
+    font-size: 0.85em;
+    line-height: 1.45;
+    cursor: pointer;
+}
+
+#backupViewerContacts td a {
+    display: block;
+    font-size: 1.05em;
+    font-weight: 500;
+    color: var(--bv-text);
+    text-decoration: none;
+    margin-bottom: 1px;
+}
+
+#backupViewerContacts tr:hover td {
+    background-color: var(--bv-surface-hover);
+}
+
+/* The "no conversations match the filter" row isn't clickable, so it shouldn't behave like one. */
+#backupViewerContactsNoMatch td,
+#backupViewerContactsNoMatch:hover td {
+    background-color: transparent;
+    cursor: default;
+}
+
+#backupViewerContacts tr:hover td a {
+    color: var(--bv-accent);
+}
+
+#backupViewerContacts tr.bv-conversation-selected td {
+    background-color: var(--bv-surface-alt);
+    /* An inset bar rather than a left border, so the row height never shifts on selection. */
+    box-shadow: inset 3px 0 0 var(--bv-accent);
+}
+
+#backupViewerContacts tr.bv-conversation-selected td a {
+    color: var(--bv-accent);
+}
+
+/* Conversation header: title above a row of pill actions (Print / Select / Download All Media). */
+.bv-conv-title {
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.bv-conv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    margin-top: 10px;
+}
+
+/* Action pills grouped on the left, the View toggle pushed to the right of the same row. */
+.bv-conv-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.bv-view-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    font-size: 0.9em;
+    color: var(--bv-text-muted);
+}
+
+.bv-view-toggle select {
+    font-family: inherit;
+    font-size: 1em;
+    color: var(--bv-text);
+    background-color: var(--bv-surface);
+    border: 1px solid var(--bv-border);
+    border-radius: var(--bv-radius);
+    padding: 4px 8px;
+}
+
+.backupViewerTableHeader a.bv-action, a.bv-action,
+.backupViewerTableHeader button.bv-action, button.bv-action {
+    display: inline-block;
+    font-size: 0.85em;
+    font-weight: 500;
+    color: var(--bv-accent);
+    background-color: var(--bv-surface);
+    border: 1px solid var(--bv-border);
+    border-radius: 999px;
+    padding: 4px 12px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.backupViewerTableHeader a.bv-action:hover, a.bv-action:hover,
+.backupViewerTableHeader button.bv-action:hover, button.bv-action:hover {
+    color: var(--bv-accent);
+    background-color: var(--bv-surface-hover);
+    border-color: var(--bv-accent);
+    text-decoration: none;
+}
+
+#backupViewerContactFilter {
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--bv-text);
+    background-color: var(--bv-surface);
+    border: 1px solid var(--bv-border);
+    border-radius: var(--bv-radius);
+    padding: 6px 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.backupViewerImage {
+    display: block;
+    max-width: 40vw;
+    border-radius: 6px;
+}
+
+.backupViewerVideo {
+    display: block;
+    height: 360px;
+    border-radius: 6px;
+}
+
+/*
+  Chat bubble layout (the "Chat bubbles" View option). Records are appended to
+  #backupViewerRecordsListChat by appendChatBubble; the table layout stays the default.
+*/
+.backupViewerChat {
+    box-sizing: border-box;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    background-color: var(--bv-surface);
+    border: 1px solid var(--bv-border);
+    border-top: none;
+}
+
+.bv-msg {
+    display: flex;
+    flex-direction: column;
+    max-width: 78%;
+}
+
+.bv-msg--in {
+    align-self: flex-start;
+}
+
+.bv-msg--out {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.bv-msg__sender {
+    font-size: 0.85em;
+    color: var(--bv-text-muted);
+    margin: 0 0 3px 6px;
+}
+
+.bv-msg__bubble {
+    padding: 9px 13px;
+    border-radius: 16px;
+    line-height: 1.45;
+}
+
+.bv-msg--in .bv-msg__bubble {
+    background-color: var(--bv-bubble-in-bg);
+    color: var(--bv-bubble-in-text);
+    border-bottom-left-radius: 4px;
+}
+
+.bv-msg--out .bv-msg__bubble {
+    background-color: var(--bv-bubble-out-bg);
+    color: var(--bv-bubble-out-text);
+    border-bottom-right-radius: 4px;
+}
+
+/* Links inside an outgoing bubble sit on the accent fill, so inherit its foreground. */
+.bv-msg--out .bv-msg__bubble a {
+    color: var(--bv-bubble-out-text);
+    text-decoration: underline;
+}
+
+.bv-msg__meta {
+    font-size: 0.8em;
+    color: var(--bv-text-muted);
+    margin-top: 4px;
+    padding: 0 6px;
+}
+
+/* Media inside a bubble must not overflow it, regardless of the viewport-based cap. */
+.bv-msg__bubble .backupViewerImage,
+.bv-msg__bubble .backupViewerVideo {
+    max-width: 100%;
+    height: auto;
+    margin-top: 4px;
+}
+
+.bv-msg__bubble .backupViewerVideo {
+    max-height: 360px;
+}
+
+@media print {
+    /*
+      printConversation() copies the records markup into a bare print window: there is no
+      #backupViewerAvailable wrapper and no data-bv-theme, so the palette would otherwise follow
+      the OS into dark. Paper is always white -- pin the light values. Bubble fills are dropped
+      by browsers unless the user opts into background graphics, so outline the bubbles instead
+      of relying on the fill to convey direction.
+    */
+    /* Both dark blocks above are specificity (0,2,0) -- ":root:not([data-bv-theme="light"])"
+       and ":root[data-bv-theme="dark"]" -- so plain ":root" here would lose to them. Match
+       that specificity and rely on this block coming last. */
+    :root,
+    :root:not([data-bv-theme]),
+    :root[data-bv-theme] {
+        --bv-text: #1f2328;
+        --bv-text-muted: #4b5563;
+        --bv-border: #9aa3ad;
+        --bv-surface: #ffffff;
+        --bv-surface-alt: #ffffff;
+        --bv-bubble-in-bg: transparent;
+        --bv-bubble-in-text: #1f2328;
+        --bv-bubble-out-bg: transparent;
+        --bv-bubble-out-text: #1f2328;
+        --bv-accent: #1a4fa0;
+        --bv-icon-filter: none;
+        --bv-color-scheme: light;
+    }
+
+    .backupViewerNoPrint, .backupViewerNoPrint * {
+        display: none !important;
+    }
+
+    /*
+      The "Download" link under inline media is emitted by the worker (KXmlParser.js), which the
+      browser caches under its own ?v= URL independently of this stylesheet. Match the link by
+      what it does rather than relying only on its backupViewerNoPrint wrapper, so a stale worker
+      script can't put it back on the page.
+    */
+    a[href^="javascript:downloadContent"] {
+        display: none !important;
+    }
+
+    #backupViewerConversations {
+        float: none;
+    }
+
+    .backupViewerChat {
+        border: none;
+        padding: 0;
+    }
+
+    .bv-msg {
+        max-width: 86%;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    .bv-msg__bubble {
+        border: 1px solid var(--bv-border);
+    }
+
+    /* Outgoing bubbles are already right-aligned; a heavier outline keeps them distinct
+       once the accent fill is gone. */
+    .bv-msg--out .bv-msg__bubble {
+        border-color: #1f2328;
+        border-width: 2px;
+    }
+
+    .bv-msg--out .bv-msg__bubble a {
+        color: var(--bv-accent);
+    }
+}
+
+.viewer-warning-note {
+    background-color: var(--bv-warning-bg);
+    border: 1px solid var(--bv-warning-border);
+    border-radius: var(--bv-radius);
+    color: var(--bv-warning-text);
+    padding: 8px 10px;
+    margin-top: 4px;
+    text-align: left;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.viewer-warning-note span {
+    flex: 1;
+}
+
+.viewer-warning-dismiss {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--bv-warning-text);
+    font-size: 1em;
+    padding: 0 2px;
+    line-height: 1.2;
+    flex-shrink: 0;
+}
+
+.viewer-warning-dismiss:hover {
+    opacity: 0.7;
+}
+
+.dont-break-out {
+    /* Make sure long texts like URLs don't stretch past the margins */
+    /* These are technically the same, but use both */
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    -ms-word-break: break-all;
+    /* This is the dangerous one in WebKit, as it breaks things wherever */
+    word-break: break-all;
+    /* Instead use this non-standard one: */
+    word-break: break-word;
+    /* Adds a hyphen where the word breaks, if supported (No Blink) */
+    -ms-hyphens: auto;
+    -moz-hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+}
